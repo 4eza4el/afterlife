@@ -1,7 +1,0 @@
-{
-  "required": true,
-  "package": "mod.afterlife.mixin",
-  "compatibilityLevel": "JAVA_25",
-  "mixins": ["TrackedEntityMixin"],
-  "injectors": { "defaultRequire": 1 }
-}
