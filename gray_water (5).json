@@ -1,0 +1,25 @@
+{
+  "textures": {
+    "w": "afterlife:block/gray_water",
+    "particle": "afterlife:block/gray_water"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        14,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#w"
+        }
+      }
+    }
+  ]
+}

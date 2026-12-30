@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:overworld",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "minecraft:pale_garden",
+      "features": false,
+      "lakes": false,
+      "structure_overrides": [],
+      "layers": [
+        {
+          "block": "afterlife:gray_bedrock",
+          "height": 1
+        },
+        {
+          "block": "afterlife:gray_stone",
+          "height": 58
+        },
+        {
+          "block": "afterlife:gray_dirt",
+          "height": 5
+        }
+      ]
+    }
+  }
+}
