@@ -16,3 +16,21 @@ java {
 }
 
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+// Сама находит, где в игре лежит BuiltInClientRegistries, и правит строку import
+tasks.named('compileJava') {
+    doFirst {
+        def found = null
+        classpath.files.findAll { it.name.endsWith('.jar') }.each { jar ->
+            new java.util.zip.ZipFile(jar).withCloseable { zip ->
+                zip.entries().each { e -> if (e.name.endsWith('/BuiltInClientRegistries.class')) found = e.name }
+            }
+        }
+        if (found == null) throw new GradleException('BuiltInClientRegistries не найден в игре')
+        def name = found.replace('/', '.') - '.class'
+        println "NAIDENO: ${name}"
+        def source = file('src/main/java/mod/afterlife/client/AfterlifeClient.java')
+        def text = source.getText('UTF-8').replaceAll(/import [\w.]+\.BuiltInClientRegistries;/, "import ${name};")
+        source.write(text, 'UTF-8')
+    }
+}
